@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+test
+data
+*.md
+.env
+.env.*
+*.zip
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

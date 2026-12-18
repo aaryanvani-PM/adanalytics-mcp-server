@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { generateDataset } from "../src/data.ts";
-import { AuditLog, RateLimiter, explainMetric, getDeliveryAlerts, listMetrics, queryCampaignPerformance } from "../src/analytics.ts";
+import { generateDataset } from "../src/data.js";
+import { AuditLog, RateLimiter, explainMetric, getDeliveryAlerts, listMetrics, queryCampaignPerformance } from "../src/analytics.js";
 
 const rows = generateDataset();
 

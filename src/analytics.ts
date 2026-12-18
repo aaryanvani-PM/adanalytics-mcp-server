@@ -34,6 +34,11 @@ export class RateLimiter {
   private hits = new Map<string, { windowStart: number; count: number }>();
   constructor(private limit = 60, private windowMs = 60_000) {}
   check(key: string, now = Date.now()): { allowed: boolean; remaining: number; resetMs: number } {
+    // Bound memory: an attacker rotating keys/IPs must not grow this map
+    // without limit. Prune expired windows once it gets large.
+    if (this.hits.size > 10_000) {
+      for (const [k, v] of this.hits) if (now - v.windowStart >= this.windowMs) this.hits.delete(k);
+    }
     const cur = this.hits.get(key);
     if (!cur || now - cur.windowStart >= this.windowMs) {
       this.hits.set(key, { windowStart: now, count: 1 });
